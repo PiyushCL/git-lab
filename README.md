@@ -17,7 +17,7 @@ All 12 programs from the Git lab, with a short write-up, the commands to run and
 | 11 | Analysing and changing Git history | [Last five commits](#program-11) |
 | 12 | Analysing and changing Git history | [Revert a commit](#program-12) |
 
-Also: [Setup](#setup), [Git concepts for the viva](#git-concepts-for-the-viva), [Common problems](#common-problems)
+Also: [Setup](#setup), [Using a shared lab PC](#using-a-shared-lab-pc), [After the test: remove your account](#after-the-test-remove-your-account), [Git concepts for the viva](#git-concepts-for-the-viva), [Common problems](#common-problems)
 
 ## Setup
 
@@ -76,13 +76,43 @@ git config user.name
 git config user.email
 ```
 
-**5. Before you leave the PC**
+### After the test: remove your account
 
-Remove your name and email so the next student does not commit as you:
+Do this before you leave, so the next student does not commit or push as you.
+
+**1. Remove your name and email**
 
 ```bash
 git config --global --unset user.name
 git config --global --unset user.email
+```
+
+**2. Check that they are gone**
+
+```bash
+git config --global --list
+```
+
+`user.name` and `user.email` should no longer be listed.
+
+**3. Remove your GitHub login (only if you signed in or pushed)**
+
+```bash
+cmdkey /list | findstr github
+cmdkey /delete:LegacyGeneric:target=git:https://github.com
+```
+
+Or open Credential Manager from the Start menu, go to Windows Credentials, and remove anything starting with `git:https://github.com`.
+
+**4. Sign out in the browser**
+
+If you logged in to GitHub or Google in the browser, sign out of both.
+
+**5. Delete your work folder (after the examiner has checked it)**
+
+```bash
+cd %USERPROFILE%\Desktop
+rmdir /s /q test
 ```
 
 ---
