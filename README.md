@@ -25,7 +25,7 @@ Set your name and email once before the first commit. On Windows, use Git Bash.
 
 ```bash
 git config --global user.name "PiyushCL"
-git config --global user.email "340656017+PiyushCL@users.noreply.github.com"
+git config --global user.email "burningdragons645@gmail.com"
 git config --global init.defaultBranch master
 ```
 
@@ -66,7 +66,7 @@ Initialized empty Git repository in .../p1/.git/
  1 file changed, 0 insertions(+), 0 deletions(-)
  create mode 100644 a.txt
 commit d0490416e8b06d21b66c96e48ec553d4c50f3e68
-Author: PiyushCL <340656017+PiyushCL@users.noreply.github.com>
+Author: PiyushCL <burningdragons645@gmail.com>
 Date:   Sun Dec 6 20:20:05 2026 +0530
 
     first
