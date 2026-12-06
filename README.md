@@ -21,12 +21,68 @@ Also: [Setup](#setup), [Git concepts for the viva](#git-concepts-for-the-viva), 
 
 ## Setup
 
-Set your name and email once before the first commit. On Windows, use Git Bash.
+Set your name and email once before the first commit. These setup commands work in Command Prompt and in Git Bash.
 
 ```bash
 git config --global user.name "PiyushCL"
 git config --global user.email "burningdragons645@gmail.com"
 git config --global init.defaultBranch master
+```
+
+### Using a shared lab PC
+
+A previous student can leave their name, email and GitHub login on the PC. Check and replace them before you start.
+
+**1. See who is set up now**
+
+```bash
+git config --global --list
+```
+
+If it shows someone else's `user.name` or `user.email`, step 2 replaces them. If it says "unable to read config file", nobody set anything, which is fine.
+
+**2. Set your account (this overwrites theirs)**
+
+```bash
+git config --global user.name "PiyushCL"
+git config --global user.email "burningdragons645@gmail.com"
+git config --global --list
+```
+
+If you get "cannot overwrite multiple values", use `--replace-all`:
+
+```bash
+git config --global --replace-all user.name "PiyushCL"
+git config --global --replace-all user.email "burningdragons645@gmail.com"
+```
+
+**3. Remove their GitHub login (only matters if you push)**
+
+Cloning a public repo needs no login, so this is only for pushing. In Command Prompt:
+
+```bash
+cmdkey /list | findstr github
+cmdkey /delete:LegacyGeneric:target=git:https://github.com
+```
+
+Use the second line with whatever target the first line shows. Or open Credential Manager from the Start menu, go to Windows Credentials, and remove anything starting with `git:https://github.com`.
+
+**4. Double-check inside your repo**
+
+After `git init`, these print what your commits will use:
+
+```bash
+git config user.name
+git config user.email
+```
+
+**5. Before you leave the PC**
+
+Remove your name and email so the next student does not commit as you:
+
+```bash
+git config --global --unset user.name
+git config --global --unset user.email
 ```
 
 ---
